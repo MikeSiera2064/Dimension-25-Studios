@@ -23,7 +23,7 @@ export default function FeaturedWork() {
     : projects.filter(p => p.category === activeFilter);
 
   return (
-    <section id="portfolio" className="py-32 bg-background border-t border-foreground/5 relative">
+    <section id="portfolio" className="pt-32 pb-20 bg-background relative">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <motion.div 

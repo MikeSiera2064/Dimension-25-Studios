@@ -4,7 +4,7 @@ import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
 import About from "@/components/sections/About";
 import Process from "@/components/sections/Process";
-import FeaturedWork from "@/components/sections/FeaturedWork";
+import FeaturedMarquee from "@/components/sections/FeaturedMarquee";
 import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
 
@@ -16,7 +16,7 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
-        <FeaturedWork />
+        <FeaturedMarquee />
         <Process />
         <Testimonials />
         <Contact />

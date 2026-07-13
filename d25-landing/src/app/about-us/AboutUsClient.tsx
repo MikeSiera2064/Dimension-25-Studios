@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Monitor, Cpu, Palette, Video, Camera, Lightbulb, Terminal, TrendingUp, Layout, Zap, Rocket } from "lucide-react";
 
 export default function AboutUsClient() {
@@ -37,18 +38,18 @@ export default function AboutUsClient() {
   ];
 
   const team = [
-    "Developer",
-    "Designer",
-    "Operations Manager",
-    "Media Specialist"
+    { role: "Developer", image: "/developer.jpeg" },
+    { role: "Designer", image: "/designer.png" },
+    { role: "Operations Manager", image: "/WhatsApp Image 2026-07-08 at 9.13.53 PM.jpeg" },
+    { role: "Media Specialist", image: "/media 2.jpeg" }
   ];
 
   return (
     <div className="pt-32 pb-20 overflow-hidden">
       <div className="container mx-auto px-6 md:px-12">
-        
+
         {/* Intro Section */}
-        <motion.div 
+        <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate="show"
@@ -58,18 +59,18 @@ export default function AboutUsClient() {
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
             <span className="text-sm font-medium tracking-wide">Dimension TwentyFive</span>
           </motion.div>
-          
+
           <motion.h1 variants={fadeInUp} className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-8 leading-[1.1]">
             Building the Future, One Digital Experience at a Time.
           </motion.h1>
-          
+
           <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted leading-relaxed">
             At D25 (Dimension TwentyFive), creativity and technology intersect. As a multidisciplinary studio, we transform ideas into impactful digital ecosystems—specializing in web development, AI solutions, branding, and media production. We don’t just build projects; we craft experiences driven by innovation and designed for scalable growth.
           </motion.p>
         </motion.div>
 
         {/* Vision & Mission */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -83,7 +84,7 @@ export default function AboutUsClient() {
               To become a leading creative technology studio that empowers businesses through innovative digital solutions, intelligent automation, and impactful storytelling.
             </p>
           </div>
-          
+
           <div className="bg-foreground/5 border border-foreground/10 p-10 md:p-12 rounded-3xl relative overflow-hidden group">
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-[80px] -ml-20 -mb-20 group-hover:bg-accent/10 transition-colors duration-500" />
             <h3 className="font-heading text-3xl font-bold mb-6">Our Mission</h3>
@@ -95,19 +96,19 @@ export default function AboutUsClient() {
 
         {/* What We Do & Why D25 */}
         <div className="mb-24 space-y-32">
-          
+
           {/* What We Do */}
           <div>
             <div className="text-center mb-16">
               <h3 className="font-heading text-4xl font-bold mb-4">What We Do</h3>
               <p className="text-muted text-lg max-w-2xl mx-auto">Core pillars of our creative technology studio.</p>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-y-12 md:gap-y-16 divide-y md:divide-y-0 md:divide-x divide-foreground/10">
               {whatWeDo.map((item, index) => {
                 const Icon = item.icon;
                 return (
-                  <motion.div 
+                  <motion.div
                     key={index}
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -135,15 +136,15 @@ export default function AboutUsClient() {
               <h3 className="font-heading text-4xl font-bold mb-4">Why D25?</h3>
               <p className="text-muted text-lg max-w-2xl mx-auto">The values that drive every project we touch.</p>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-12 md:gap-y-16 lg:divide-x divide-foreground/10">
               {whyD25.map((item, index) => {
                 const Icon = item.icon;
                 // Only apply horizontal borders within the same row visually
                 const noRightBorder = (index + 1) % 3 === 0;
-                
+
                 return (
-                  <motion.div 
+                  <motion.div
                     key={index}
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -176,10 +177,10 @@ export default function AboutUsClient() {
             <h3 className="font-heading text-4xl font-bold mb-4">Meet Our Team</h3>
             <p className="text-muted text-lg">The minds behind the magic.</p>
           </div>
-          
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {team.map((role, index) => (
-              <motion.div 
+            {team.map((member, index) => (
+              <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -188,14 +189,11 @@ export default function AboutUsClient() {
                 className="flex flex-col items-center text-center group"
               >
                 <div className="w-32 h-32 md:w-48 md:h-48 rounded-full overflow-hidden mb-6 border border-foreground/10 bg-secondary/80 flex items-center justify-center group-hover:border-accent transition-colors duration-300 relative shadow-md">
-                  {/* Placeholder gradient and icon */}
+                  <Image src={member.image} alt={member.role} fill sizes="(max-width: 768px) 128px, 192px" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-tr from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <svg className="w-12 h-12 text-foreground/20 group-hover:text-accent/50 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg>
                 </div>
                 <h4 className="font-heading text-xl font-bold mb-1 group-hover:text-accent transition-colors">Team Member</h4>
-                <p className="text-sm text-muted font-medium">{role}</p>
+                <p className="text-sm text-muted font-medium">{member.role}</p>
               </motion.div>
             ))}
           </div>
