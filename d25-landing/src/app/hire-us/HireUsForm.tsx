@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function HireUsForm() {
@@ -58,7 +58,7 @@ export default function HireUsForm() {
         </div>
         <h3 className="font-heading text-3xl font-bold mb-4">Request Received!</h3>
         <p className="text-muted text-lg mb-8">
-          Thank you for reaching out, {formData.firstName}. We've successfully received your project details and one of our experts will be in touch with you shortly.
+          Thank you for reaching out, {formData.firstName}. We&apos;ve successfully received your project details and one of our experts will be in touch with you shortly.
         </p>
         <button 
           onClick={() => setIsSuccess(false)}

@@ -1,27 +1,71 @@
 @import "tailwindcss";
 
+:root {
+  /* Provisional tokens aligned to D25 final logo.pdf (Section 2.2) */
+  --d25-green: #277F53;
+  --d25-cream: #FAF3E3;
+  --d25-deep-green: #00563E;
+  --d25-white: #FFFFFF;
+
+  --color-background: var(--d25-cream);
+  --color-foreground: var(--d25-deep-green);
+  --color-primary: var(--d25-green);
+  --color-primary-foreground: var(--d25-white);
+  --color-dark-section: var(--d25-deep-green);
+  --color-dark-foreground: var(--d25-cream);
+  --color-secondary: #EFE6D3;
+  --color-accent: var(--d25-green);
+  --color-muted: #245B47;
+  --color-line: rgba(0, 86, 62, 0.18);
+  --color-muted-surface: rgba(0, 86, 62, 0.05);
+  --color-focus: var(--d25-deep-green);
+
+  --font-heading: "Times New Roman", Times, serif;
+  --font-subheading: Calibri, "Segoe UI", Arial, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+}
+
 @theme {
-  --color-background: #FAF5EB;
-  --color-foreground: #152A20;
-  --color-primary: #FAF5EB;
-  --color-secondary: #E8E2D2;
+  --color-background: #FAF3E3;
+  --color-foreground: #00563E;
+  --color-primary: #277F53;
+  --color-primary-foreground: #FFFFFF;
+  --color-dark-section: #00563E;
+  --color-dark-foreground: #FAF3E3;
+  --color-secondary: #EFE6D3;
   --color-accent: #277F53;
-  --color-muted: #4F6D5A;
+  --color-muted: #245B47;
 
   --font-sans: Arial, Helvetica, sans-serif;
   --font-heading: "Times New Roman", Times, serif;
-  --font-subheading: Calibri, Candara, Segoe, "Segoe UI", Optima, Arial, sans-serif;
+  --font-subheading: Calibri, "Segoe UI", Arial, sans-serif;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  section[id],
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
   }
 }
 
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
@@ -41,6 +85,36 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
+/* Restrained brand pattern accents inspired by D25 PDF pages 3-5 */
+.d25-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 86, 62, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 86, 62, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.d25-wave-divider {
+  background-image: radial-gradient(
+    ellipse 80% 55% at 50% 100%,
+    rgba(250, 243, 227, 0.09) 0%,
+    transparent 70%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @layer utilities {
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
@@ -50,4 +124,3 @@ html.lenis, html.lenis body {
     scrollbar-width: none;
   }
 }
-

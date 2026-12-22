@@ -1,74 +1,144 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-secondary/30 border-t border-foreground/5 pt-20 pb-10">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+    <footer className="bg-dark-section text-dark-foreground border-t border-foreground/15 pt-16 pb-10 relative overflow-hidden">
+      <div className="absolute inset-0 d25-wave-divider pointer-events-none" aria-hidden="true" />
+      <div className="container mx-auto px-6 md:px-12 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-14">
           {/* Brand */}
-          <div className="col-span-1 lg:col-span-1">
-            <Link href="/" className="font-heading font-bold text-3xl tracking-tighter flex items-center gap-1 mb-6">
-              <span className="text-foreground">D25</span>
-              <span className="text-accent leading-none">.</span>
+          <div className="col-span-1">
+            <Link href="/" className="inline-flex items-center gap-3 mb-5 bg-background px-3 py-1.5 rounded-lg">
+              <Image
+                src="/logo.png"
+                alt="D25 Logo"
+                width={56}
+                height={30}
+                className="object-contain h-7 w-auto"
+              />
             </Link>
-            <p className="text-muted text-sm max-w-xs mb-8">
-              Where Creativity Meets Scalable Technology. We craft websites, AI solutions, brands, and digital experiences designed for growth.
+            <p className="text-dark-foreground/85 text-sm leading-relaxed max-w-xs mb-4">
+              {siteConfig.legalName} — {siteConfig.positioning.toLowerCase()} uniting technology, design, and media.
             </p>
+            <p className="text-xs text-dark-foreground/70">{siteConfig.contact.serviceRegions}</p>
           </div>
 
-          {/* Quick Links */}
+          {/* Explore */}
           <div>
-            <h4 className="text-foreground font-medium mb-6">Quick Links</h4>
-            <ul className="space-y-4 text-sm text-muted">
-              <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
-              <li><Link href="#about" className="hover:text-accent transition-colors">About Us</Link></li>
-              <li><Link href="#portfolio" className="hover:text-accent transition-colors">Featured Work</Link></li>
-              <li><Link href="#process" className="hover:text-accent transition-colors">Our Process</Link></li>
+            <h3 className="text-dark-foreground font-semibold text-sm uppercase tracking-wider mb-5">
+              Studio
+            </h3>
+            <ul className="space-y-3 text-sm text-dark-foreground/80">
+              <li>
+                <Link href="/work" className="hover:text-white transition-colors">
+                  Work
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-white transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/industries" className="hover:text-white transition-colors">
+                  Industries
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Divisions */}
           <div>
-            <h4 className="text-foreground font-medium mb-6">Services</h4>
-            <ul className="space-y-4 text-sm text-muted">
-              <li><Link href="#services" className="hover:text-accent transition-colors">Web & AI Development</Link></li>
-              <li><Link href="#services" className="hover:text-accent transition-colors">Branding & Design</Link></li>
-              <li><Link href="#services" className="hover:text-accent transition-colors">Media Production</Link></li>
-              <li><Link href="#services" className="hover:text-accent transition-colors">Agentic AI Systems</Link></li>
+            <h3 className="text-dark-foreground font-semibold text-sm uppercase tracking-wider mb-5">
+              Disciplines
+            </h3>
+            <ul className="space-y-3 text-sm text-dark-foreground/80">
+              <li>
+                <Link href="/services/technology" className="hover:text-white transition-colors">
+                  D25 Technology
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/design" className="hover:text-white transition-colors">
+                  D25 Design
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/media" className="hover:text-white transition-colors">
+                  D25 Media
+                </Link>
+              </li>
+              <li>
+                <Link href="/start-a-project" className="hover:text-white transition-colors font-medium text-white inline-flex items-center gap-1">
+                  Start a Project <ArrowUpRight size={14} />
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="text-foreground font-medium mb-6">Contact</h4>
-            <ul className="space-y-4 text-sm text-muted">
+            <h3 className="text-dark-foreground font-semibold text-sm uppercase tracking-wider mb-5">
+              Contact
+            </h3>
+            <ul className="space-y-3 text-sm text-dark-foreground/80">
               <li>
-                <a href="mailto:hello@d25.studio" className="hover:text-accent transition-colors flex items-center gap-2 group">
-                  hello@d25.studio <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+                >
+                  {siteConfig.contact.email}
+                  <ArrowUpRight size={14} />
                 </a>
               </li>
               <li>
-                <a href="tel:+910000000000" className="hover:text-accent transition-colors flex items-center gap-2 group">
-                  +91 0000 0000 00 <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                  <ArrowUpRight size={14} />
                 </a>
               </li>
-              <li className="pt-4 flex gap-4">
-                <a href="#" className="w-10 h-10 rounded-full bg-foreground/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all text-foreground">X</a>
-                <a href="#" className="w-10 h-10 rounded-full bg-foreground/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all text-foreground">In</a>
-                <a href="#" className="w-10 h-10 rounded-full bg-foreground/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all text-foreground">IG</a>
+              <li>
+                <a
+                  href={siteConfig.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+                >
+                  WhatsApp Inquiry
+                  <ArrowUpRight size={14} />
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-foreground/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted">
-          <p>&copy; {currentYear} Dimension TwentyFive Studios. All rights reserved.</p>
+        <div className="border-t border-dark-foreground/15 pt-7 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-dark-foreground/75">
+          <p>&copy; {currentYear} {siteConfig.legalName}. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="#" className="hover:text-foreground transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-foreground transition-colors">Terms of Service</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/start-a-project" className="hover:text-white transition-colors">
+              Start a Project
+            </Link>
           </div>
         </div>
       </div>

@@ -1,131 +1,309 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
 export default function Contact() {
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [service, setService] = useState("");
+  const [projectDetails, setProjectDetails] = useState("");
+  const [websiteTrap, setWebsiteTrap] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [leadId, setLeadId] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting) return;
+
+    setErrorMsg(null);
+
+    if (fullName.trim().length < 2) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+    if (!email.trim() && !phone.trim()) {
+      setErrorMsg("Please provide an email address or phone number.");
+      return;
+    }
+    if (projectDetails.trim().length < 10) {
+      setErrorMsg("Please share a short summary of what you are looking to build.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          services: service ? [service] : [],
+          projectDetails,
+          websiteTrap,
+          sourcePage: typeof window !== "undefined" ? window.location.pathname : "/",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error || "Unable to send your message. Please try again.");
+      } else {
+        setLeadId(data.leadId || "Received");
+        setFullName("");
+        setEmail("");
+        setPhone("");
+        setService("");
+        setProjectDetails("");
+      }
+    } catch {
+      setErrorMsg(
+        `Network error while sending your message. You can email us directly at ${siteConfig.contact.email}.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <section id="contact" className="py-32 bg-background relative overflow-hidden">
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          
-          {/* Left: Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="font-heading text-5xl md:text-6xl font-bold mb-6">
-              Let's Build Something <span className="text-accent">Exceptional.</span>
-            </h2>
-            <p className="text-xl text-muted mb-12 max-w-md leading-relaxed">
-              Ready to scale your digital presence? Get in touch with our team of experts and let's discuss your next big project.
+    <section id="contact" className="py-20 md:py-28 bg-background border-t border-foreground/10">
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left: Closing CTA & Verified Contact Info */}
+          <div className="lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
+              Start a Conversation
             </p>
-            
-            <div className="space-y-8">
-              <div className="flex items-start gap-4 group">
-                <div className="w-12 h-12 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors duration-300">
-                  <Mail size={20} />
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-5 leading-[1.1]">
+              Let&apos;s build something that matters.
+            </h2>
+            <p className="text-base md:text-lg text-muted mb-8 leading-relaxed">
+              Tell us what you&apos;re working on. We&apos;ll discuss the right approach for your business.
+            </p>
+
+            <div className="mb-10">
+              <Link
+                href="/start-a-project"
+                className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full font-semibold hover:bg-foreground transition-colors"
+              >
+                Open Full Project Brief
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+
+            <div className="space-y-5 pt-6 border-t border-foreground/10">
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
+                  <Mail size={18} />
                 </div>
                 <div>
-                  <h4 className="font-medium text-foreground mb-1">Email Us</h4>
-                  <a href="mailto:hello@d25.studio" className="text-muted hover:text-accent transition-colors">hello@d25.studio</a>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-4 group">
-                <div className="w-12 h-12 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors duration-300">
-                  <Phone size={20} />
-                </div>
-                <div>
-                  <h4 className="font-medium text-foreground mb-1">Call Us</h4>
-                  <a href="tel:+918888400068" className="text-muted hover:text-accent transition-colors">+91 8888 4000 68</a>
+                  <p className="text-xs uppercase tracking-wider text-muted font-semibold">Email</p>
+                  <a
+                    href={`mailto:${siteConfig.contact.email}`}
+                    className="text-foreground font-medium hover:text-primary transition-colors"
+                  >
+                    {siteConfig.contact.email}
+                  </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 group">
-                <div className="w-12 h-12 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors duration-300">
-                  <MapPin size={20} />
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
+                  <Phone size={18} />
                 </div>
                 <div>
-                  <h4 className="font-medium text-foreground mb-1">Visit Studio</h4>
-                  <p className="text-muted">Dimension 25 Studios<br/>Global Remote Team</p>
+                  <p className="text-xs uppercase tracking-wider text-muted font-semibold">
+                    Phone / WhatsApp
+                  </p>
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="text-foreground font-medium hover:text-primary transition-colors"
+                  >
+                    {siteConfig.contact.phoneDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
+                  <MapPin size={18} />
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-muted font-semibold">
+                    Coverage
+                  </p>
+                  <p className="text-foreground font-medium">{siteConfig.contact.serviceRegions}</p>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right: Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-secondary/30 border border-foreground/10 p-8 md:p-10 rounded-3xl shadow-sm"
-          >
-            <h3 className="font-heading text-3xl font-bold mb-8">Project Inquiry</h3>
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium text-foreground/80">Full Name</label>
-                  <input 
-                    type="text" 
-                    id="name"
-                    className="w-full bg-background border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
-                    placeholder="John Doe"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-foreground/80">Email Address</label>
-                  <input 
-                    type="email" 
-                    id="email"
-                    className="w-full bg-background border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"
-                    placeholder="john@example.com"
-                  />
-                </div>
-              </div>
+          {/* Right: Compact Quick Inquiry */}
+          <div className="lg:col-span-7 bg-secondary/45 border border-foreground/15 p-6 sm:p-8 md:p-10 rounded-3xl">
+            <h3 className="font-heading text-2xl sm:text-3xl font-bold text-foreground mb-2">
+              Quick Inquiry
+            </h3>
+            <p className="text-sm text-muted mb-7">
+              Prefer a structured brief with budget and timeline options?{" "}
+              <Link href="/start-a-project" className="text-primary font-semibold underline">
+                Use the Start a Project form
+              </Link>
+              .
+            </p>
 
-              <div className="space-y-2">
-                <label htmlFor="service" className="text-sm font-medium text-foreground/80">Interested Service</label>
-                <select 
-                  id="service"
-                  className="w-full bg-background border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors appearance-none"
-                >
-                  <option value="">Select a service</option>
-                  <option value="web">Web & AI Development</option>
-                  <option value="branding">Branding & Design</option>
-                  <option value="media">Media Production</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-medium text-foreground/80">Project Details</label>
-                <textarea 
-                  id="message"
-                  rows={4}
-                  className="w-full bg-background border border-foreground/10 rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors resize-none"
-                  placeholder="Tell us about your project goals, timeline, and budget..."
-                />
-              </div>
-
-              <button 
-                type="button"
-                className="w-full bg-accent text-white py-4 rounded-xl font-medium text-lg flex items-center justify-center gap-2 hover:bg-foreground hover:text-white transition-colors duration-300 shadow-[0_0_15px_rgba(39,127,83,0.3)] group"
+            {leadId ? (
+              <div
+                role="status"
+                className="rounded-2xl bg-background border border-primary/40 p-8 text-center"
               >
-                Send Inquiry 
-                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </form>
-          </motion.div>
+                <div className="w-14 h-14 rounded-full bg-primary/15 text-primary flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 size={28} />
+                </div>
+                <h4 className="font-heading text-2xl font-bold text-foreground mb-2">
+                  Inquiry Received
+                </h4>
+                <p className="text-sm text-muted mb-4">
+                  Reference ID: <span className="font-semibold text-foreground">{leadId}</span>. Our team will review your details and follow up soon.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setLeadId(null)}
+                  className="text-sm font-semibold text-primary hover:text-foreground transition-colors"
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                {/* Honeypot */}
+                <input
+                  type="text"
+                  name="websiteTrap"
+                  value={websiteTrap}
+                  onChange={(e) => setWebsiteTrap(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-red-700/30 bg-red-50 px-4 py-3 text-sm text-red-900"
+                  >
+                    {errorMsg}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <label htmlFor="quick-name" className="text-sm font-medium text-foreground block">
+                      Full Name *
+                    </label>
+                    <input
+                      id="quick-name"
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 text-foreground placeholder:text-muted/60 focus:border-primary focus:outline-none"
+                      placeholder="Aarav Kulkarni"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="quick-service" className="text-sm font-medium text-foreground block">
+                      Discipline
+                    </label>
+                    <select
+                      id="quick-service"
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 text-foreground focus:border-primary focus:outline-none"
+                    >
+                      <option value="">Not sure yet</option>
+                      <option value="Technology">D25 Technology (Web / AI / Systems)</option>
+                      <option value="Design">D25 Design (Brand / UI / Collateral)</option>
+                      <option value="Media">D25 Media (Video / Photo / 3D)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <label htmlFor="quick-email" className="text-sm font-medium text-foreground block">
+                      Email Address
+                    </label>
+                    <input
+                      id="quick-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 text-foreground placeholder:text-muted/60 focus:border-primary focus:outline-none"
+                      placeholder="name@company.com"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="quick-phone" className="text-sm font-medium text-foreground block">
+                      Phone / WhatsApp
+                    </label>
+                    <input
+                      id="quick-phone"
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 text-foreground placeholder:text-muted/60 focus:border-primary focus:outline-none"
+                      placeholder="+91 98XXX XXXXX"
+                    />
+                  </div>
+                </div>
+
+                <p className="text-xs text-muted">
+                  Please provide at least an email address or phone number.
+                </p>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="quick-details" className="text-sm font-medium text-foreground block">
+                    Project Summary *
+                  </label>
+                  <textarea
+                    id="quick-details"
+                    rows={4}
+                    required
+                    value={projectDetails}
+                    onChange={(e) => setProjectDetails(e.target.value)}
+                    className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 text-foreground placeholder:text-muted/60 focus:border-primary focus:outline-none resize-y"
+                    placeholder="What are you building, and what outcome would you like to achieve?"
+                  />
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="bg-primary text-white px-8 py-3.5 rounded-full font-semibold inline-flex items-center justify-center gap-2 hover:bg-foreground transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {submitting ? "Sending..." : "Send Inquiry"}
+                    {!submitting && <ArrowRight size={18} />}
+                  </button>
+                  <p className="text-xs text-muted">
+                    By submitting, you acknowledge our{" "}
+                    <Link href="/privacy-policy" className="underline hover:text-foreground">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       </div>
-      
-      {/* Bg elements */}
-      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-[300px] bg-accent/10 blur-[150px] pointer-events-none" />
     </section>
   );
 }
