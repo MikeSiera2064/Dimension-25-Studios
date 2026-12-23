@@ -3,152 +3,112 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { siteConfig } from "@/data/site";
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 50);
     };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMobileMenuOpen(false);
-      }
-    };
-    if (mobileMenuOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [mobileMenuOpen]);
-
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "#services" },
+    { name: "Portfolio", href: "/portfolio" },
+    { name: "About", href: "/about-us" },
+    { name: "Contact", href: "#contact" },
+  ];
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
-          scrolled
-            ? "bg-background/95 backdrop-blur-md border-b border-foreground/15 py-3 shadow-xs"
-            : "bg-background/85 backdrop-blur-sm border-b border-foreground/5 py-4"
+      <motion.nav
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+          scrolled ? "bg-background/80 backdrop-blur-md border-b border-white/5 py-4" : "bg-transparent py-6"
         }`}
       >
-        <div className="container mx-auto px-6 md:px-12 flex justify-between items-center gap-4">
-          <Link
-            href="/"
-            className="flex items-center gap-3 z-50 shrink-0 rounded-md"
-            aria-label="Dimension TwentyFive Studios — Home"
-          >
-            <Image
-              src="/logo.png"
-              alt="D25 Logo"
-              width={64}
-              height={34}
-              className="object-contain h-8 w-auto"
+        <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
+          <Link href="/" className="flex items-center gap-2 z-50">
+            <Image 
+              src="/logo.png" 
+              alt="D25 Logo" 
+              width={80} 
+              height={40} 
+              className="object-contain drop-shadow-md"
               priority
             />
           </Link>
 
           {/* Desktop Nav */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
-            <ul className="flex items-center gap-7 text-[15px] font-medium">
-              {siteConfig.navLinks.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`py-1 transition-colors duration-200 border-b-2 ${
-                        active
-                          ? "text-foreground border-primary font-semibold"
-                          : "text-muted border-transparent hover:text-foreground"
-                      }`}
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <Link
-              href="/start-a-project"
-              className="bg-primary text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-foreground transition-colors duration-200 shrink-0"
-            >
-              Start a Project
-            </Link>
-          </nav>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            className="md:hidden text-foreground z-50 p-2 rounded-lg border border-foreground/15 bg-background/80"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation-drawer"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Nav Overlay */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          className="fixed inset-0 bg-background z-40 flex flex-col justify-center items-center px-6 md:hidden"
-        >
-          <nav aria-label="Mobile navigation links" className="w-full max-w-xs flex flex-col items-center gap-6">
-            {siteConfig.navLinks.map((link) => {
-              const active = isActive(link.href);
-              return (
+          <div className="hidden md:flex items-center gap-8">
+            <div className="flex items-center gap-8 text-sm font-medium text-muted">
+              {navLinks.map((link) => (
                 <Link
-                  key={link.href}
+                  key={link.name}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={`font-heading text-2xl transition-colors ${
-                    active ? "text-primary font-bold" : "text-foreground hover:text-primary"
-                  }`}
+                  className="hover:text-foreground transition-colors duration-300"
                 >
                   {link.name}
                 </Link>
-              );
-            })}
+              ))}
+            </div>
             <Link
-              href="/start-a-project"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-4 w-full text-center bg-primary text-white px-8 py-3.5 rounded-full text-base font-semibold hover:bg-foreground transition-colors"
+              href="/hire-us"
+              className="bg-accent text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-foreground hover:text-white transition-colors duration-300 shadow-[0_0_15px_rgba(39,127,83,0.3)] hover:shadow-[0_0_20px_rgba(39,127,83,0.5)]"
             >
-              Start a Project
+              Hire Us
             </Link>
-          </nav>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            className="md:hidden text-foreground z-50"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
-      )}
+      </motion.nav>
+
+      {/* Mobile Nav Overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 bg-background/95 backdrop-blur-xl z-40 flex flex-col justify-center items-center"
+          >
+            <div className="flex flex-col items-center gap-8 text-2xl font-heading font-medium">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-foreground hover:text-accent transition-colors duration-300"
+                >
+                  {link.name}
+                </Link>
+              ))}
+              <Link
+                href="/hire-us"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-4 bg-accent text-white px-8 py-3 rounded-full text-lg hover:bg-foreground hover:text-white transition-colors duration-300"
+              >
+                Hire Us
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

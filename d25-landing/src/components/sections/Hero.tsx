@@ -1,124 +1,139 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Code2, Film, PenTool } from "lucide-react";
-import { siteConfig } from "@/data/site";
+"use client";
 
-const disciplineHighlights = [
-  {
-    label: "D25 Technology",
-    summary: "Websites, portals & scoped AI systems",
-    href: "/services/technology",
-    icon: Code2,
-  },
-  {
-    label: "D25 Design",
-    summary: "Brand identity, UI/UX & collaterals",
-    href: "/services/design",
-    icon: PenTool,
-  },
-  {
-    label: "D25 Media",
-    summary: "Photography, films & 3D visuals",
-    href: "/services/media",
-    icon: Film,
-  },
-];
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+
+const CoffeeCanModel = dynamic(() => import("../3d/CoffeeCan"), { ssr: false });
 
 export default function Hero() {
-  return (
-    <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden d25-grid-pattern border-b border-foreground/10">
-      <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        {/* Left Content */}
-        <div className="lg:col-span-7 flex flex-col items-start">
-          <p className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-foreground/20 bg-secondary/70 text-foreground text-xs sm:text-sm font-medium tracking-wide mb-6">
-            <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
-            {siteConfig.positioning}
-          </p>
+  const headlineRef = useRef<HTMLHeadingElement>(null);
 
-          <h1 className="font-heading text-[clamp(2.75rem,5.5vw,5.25rem)] font-bold leading-[1.06] tracking-[-0.015em] text-foreground mb-6">
-            {siteConfig.tagline}
+  useEffect(() => {
+    if (!headlineRef.current) return;
+
+    // Simple text reveal with GSAP
+    const chars = headlineRef.current.innerText.split("");
+    headlineRef.current.innerText = "";
+
+    chars.forEach((char) => {
+      if (char === "\n") {
+        headlineRef.current?.appendChild(document.createElement("br"));
+        return;
+      }
+      
+      const span = document.createElement("span");
+      if (char === " ") {
+        span.innerHTML = "&nbsp;";
+      } else {
+        span.innerText = char;
+      }
+      span.style.opacity = "0";
+      span.style.transform = "translateY(20px)";
+      span.style.display = "inline-block";
+      headlineRef.current?.appendChild(span);
+    });
+
+    gsap.to(headlineRef.current.children, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      stagger: 0.02,
+      ease: "power3.out",
+      delay: 0.2
+    });
+  }, []);
+
+  return (
+    <section className="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-accent/20 blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-secondary/80 blur-[120px]" />
+      </div>
+
+      <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        {/* Left Content */}
+        <div className="flex flex-col items-start z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-foreground/10 bg-foreground/5 backdrop-blur-sm mb-6"
+          >
+            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+            <span className="text-sm font-medium tracking-wide">Creative Technology Studio</span>
+          </motion.div>
+
+          <h1
+            ref={headlineRef}
+            className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-[-0.02em] mb-6"
+          >
+            Building Digital Experiences That<br />Scale.
           </h1>
 
-          <p className="text-lg md:text-xl text-muted max-w-xl mb-9 leading-relaxed">
-            {siteConfig.description}
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
+            className="text-lg md:text-xl text-muted max-w-lg mb-10 leading-relaxed"
+          >
+            We craft websites, AI solutions, brands, and digital experiences designed for growth.
+          </motion.p>
 
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8, ease: "easeOut" }}
+            className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+          >
             <Link
-              href="/start-a-project"
-              className="bg-primary text-white px-7 py-3.5 rounded-full text-center font-semibold hover:bg-foreground transition-colors duration-200 inline-flex items-center justify-center gap-2"
+              href="/hire-us"
+              className="bg-accent text-white px-8 py-4 rounded-full text-center font-medium hover:bg-foreground transition-all duration-300 shadow-[0_0_20px_rgba(39,127,83,0.3)] hover:shadow-[0_0_30px_rgba(39,127,83,0.5)] transform hover:scale-105"
             >
-              Start a Project
-              <ArrowRight size={18} />
+              Hire Us
             </Link>
-            <Link
-              href="/work"
-              className="px-7 py-3.5 rounded-full text-center font-semibold border border-foreground/25 text-foreground hover:bg-foreground hover:text-background transition-colors duration-200"
+            <a
+              href="#portfolio"
+              className="px-8 py-4 rounded-full text-center font-medium border border-foreground/20 hover:bg-foreground/10 transition-colors duration-300"
             >
-              Explore Work
-            </Link>
-          </div>
+              View Portfolio
+            </a>
+          </motion.div>
 
-          <p className="mt-8 text-xs sm:text-sm text-muted">
-            Serving businesses in {siteConfig.contact.serviceRegions}
-          </p>
-        </div>
-
-        {/* Right Content: D25 Brand & Discipline Composition */}
-        <div className="lg:col-span-5">
-          <div className="bg-dark-section text-dark-foreground rounded-3xl p-6 sm:p-8 border border-foreground/15 shadow-sm relative overflow-hidden">
-            <div className="absolute inset-0 d25-wave-divider pointer-events-none" aria-hidden="true" />
-
-            <div className="relative z-10">
-              <div className="flex items-center justify-between gap-4 pb-6 mb-6 border-b border-dark-foreground/15">
-                <div className="bg-background px-3.5 py-2 rounded-xl inline-flex items-center">
-                  <Image
-                    src="/logo.png"
-                    alt="Dimension TwentyFive mark"
-                    width={72}
-                    height={38}
-                    className="object-contain h-8 w-auto"
-                    priority
-                  />
-                </div>
-                <span className="text-xs uppercase tracking-widest text-dark-foreground/75 font-medium">
-                  One Studio · Three Disciplines
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                {disciplineHighlights.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/5 border border-dark-foreground/15 hover:bg-white/10 hover:border-dark-foreground/35 transition-colors group"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-primary/90 text-white flex items-center justify-center shrink-0">
-                          <Icon size={20} />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-heading text-lg font-semibold text-white">
-                            {item.label}
-                          </p>
-                          <p className="text-xs sm:text-sm text-dark-foreground/80 truncate">
-                            {item.summary}
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowRight
-                        size={18}
-                        className="text-dark-foreground/70 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0"
-                      />
-                    </Link>
-                  );
-                })}
-              </div>
+          {/* Trust Indicators */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="mt-16 pt-8 border-t border-foreground/10 grid grid-cols-3 gap-8 w-full max-w-md"
+          >
+            <div>
+              <h4 className="font-heading text-3xl font-bold text-foreground mb-1">500+</h4>
+              <p className="text-sm text-muted">Projects</p>
             </div>
-          </div>
+            <div>
+              <h4 className="font-heading text-3xl font-bold text-foreground mb-1">498</h4>
+              <p className="text-sm text-muted">Clients</p>
+            </div>
+            <div>
+              <h4 className="font-heading text-3xl font-bold text-foreground mb-1">14+</h4>
+              <p className="text-sm text-muted">Years Exp.</p>
+            </div>
+          </motion.div>
         </div>
+
+        {/* Right Content - 3D Model */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.4 }}
+          className="relative z-10 w-full h-[500px] lg:h-[700px] flex items-center justify-center"
+        >
+          <CoffeeCanModel />
+        </motion.div>
       </div>
     </section>
   );

@@ -1,80 +1,70 @@
-const stages = [
-  {
-    num: "01",
-    title: "Discovery",
-    desc: "Understand goals, audience, constraints, and existing systems.",
-    output: "Project brief & requirements",
-  },
-  {
-    num: "02",
-    title: "Strategy",
-    desc: "Define scope, direction, feasibility, and priorities.",
-    output: "Proposal, timeline & deliverables",
-  },
-  {
-    num: "03",
-    title: "Design",
-    desc: "Explore visual direction, experience, and content structure.",
-    output: "Approved designs or prototypes",
-  },
-  {
-    num: "04",
-    title: "Production / Development",
-    desc: "Build, film, design, and integrate the agreed solution.",
-    output: "Working deliverables for review",
-  },
-  {
-    num: "05",
-    title: "Launch / Delivery",
-    desc: "Test, review, hand over, and deploy as applicable.",
-    output: "Delivered project & support plan",
-  },
+"use client";
+
+import { motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
+
+const steps = [
+  { num: "01", title: "Discovery", desc: "Understanding your goals, audience, and market." },
+  { num: "02", title: "Strategy", desc: "Crafting a scalable architecture and creative direction." },
+  { num: "03", title: "Design", desc: "Prototyping premium UI/UX that aligns with the brand." },
+  { num: "04", title: "Development", desc: "Engineering with modern, high-performance tech stacks." },
+  { num: "05", title: "Launch", desc: "Deploying, testing, and scaling for global impact." },
 ];
 
 export default function Process() {
   return (
-    <section
-      id="process"
-      className="py-20 md:py-28 bg-secondary/35 border-t border-foreground/10"
-    >
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="max-w-2xl mb-14">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">
-            How We Work
+    <section id="process" className="py-32 bg-secondary/10 relative border-t border-foreground/5 overflow-hidden">
+      <div className="container mx-auto px-6 md:px-12 relative z-10">
+        
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="mb-20 md:mb-32 text-center"
+        >
+          <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">Our Process</h2>
+          <p className="text-muted max-w-2xl mx-auto text-lg">
+            A proven methodology for delivering award-worthy digital experiences.
           </p>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            A clear path from discovery to delivery.
-          </h2>
-          <p className="text-base md:text-lg text-muted leading-relaxed">
-            Every engagement follows structured milestones so scope, creative direction, and technical execution stay transparent.
-          </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-          {stages.map((stage) => (
-            <div
-              key={stage.num}
-              className="rounded-2xl bg-background border border-foreground/15 p-6 flex flex-col justify-between"
-            >
-              <div>
-                <span className="font-heading text-2xl font-bold text-primary block mb-4">
-                  {stage.num}
-                </span>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">
-                  {stage.title}
-                </h3>
-                <p className="text-sm text-muted leading-relaxed mb-5">
-                  {stage.desc}
-                </p>
-              </div>
-              <div className="pt-4 border-t border-foreground/10">
-                <p className="text-[11px] uppercase tracking-wider font-semibold text-muted mb-1">
-                  Output
-                </p>
-                <p className="text-xs font-medium text-foreground">{stage.output}</p>
-              </div>
-            </div>
-          ))}
+        <div className="relative">
+          {/* Animated Line connecting steps */}
+          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-foreground/10 hidden md:block -translate-y-1/2" />
+          <motion.div 
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+            className="absolute top-1/2 left-0 w-full h-[1px] bg-accent hidden md:block origin-left -translate-y-1/2"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-4 relative z-10">
+            {steps.map((step, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.5, delay: index * 0.2 }}
+                className="flex flex-col items-center md:text-center group"
+              >
+                <div className="flex items-center gap-4 md:flex-col md:gap-6 w-full">
+                  
+                  {/* Circle Number Node */}
+                  <div className="w-16 h-16 rounded-full bg-background border-2 border-foreground/10 flex items-center justify-center text-xl font-heading font-bold text-foreground group-hover:border-accent group-hover:text-accent transition-colors shrink-0 z-10 shadow-sm">
+                    {step.num}
+                  </div>
+                  
+                  <div className="flex-1 md:flex-none">
+                    <h3 className="font-heading text-xl font-semibold mb-2 group-hover:text-accent transition-colors">{step.title}</h3>
+                    <p className="text-sm text-muted">{step.desc}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
