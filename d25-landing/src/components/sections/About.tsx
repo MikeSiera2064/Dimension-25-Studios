@@ -73,7 +73,7 @@ export default function About() {
           {/* Right Content - Stats Grid */}
           <div ref={statsRef} className="grid grid-cols-2 gap-6 relative">
             {/* Decoration */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-accent/10 blur-[100px] -z-10 rounded-full" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[radial-gradient(circle,rgba(39,127,83,0.12)_0%,transparent_70%)] -z-10 rounded-full pointer-events-none" />
             
             {stats.map((stat, index) => (
               <motion.div

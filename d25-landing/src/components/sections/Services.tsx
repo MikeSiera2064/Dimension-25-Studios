@@ -92,7 +92,7 @@ export default function Services() {
       </div>
       
       {/* Background decoration */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-secondary/30 rounded-full blur-[150px] -z-10 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(232,226,210,0.45)_0%,transparent_70%)] rounded-full -z-10 pointer-events-none" />
     </section>
   );
 }

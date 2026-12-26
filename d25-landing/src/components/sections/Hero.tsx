@@ -49,9 +49,9 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden">
       {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-accent/20 blur-[120px]" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-secondary/80 blur-[120px]" />
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[55%] h-[55%] rounded-full bg-[radial-gradient(circle,rgba(39,127,83,0.22)_0%,transparent_70%)]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[55%] h-[55%] rounded-full bg-[radial-gradient(circle,rgba(232,226,210,0.85)_0%,transparent_70%)]" />
       </div>
 
       <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">

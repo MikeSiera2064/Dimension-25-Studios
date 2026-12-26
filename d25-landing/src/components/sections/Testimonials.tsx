@@ -140,7 +140,7 @@ export default function Testimonials() {
         </div>
       </div>
       
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 blur-[120px] rounded-full -z-10" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(39,127,83,0.08)_0%,transparent_70%)] rounded-full -z-10 pointer-events-none" />
     </section>
   );
 }

@@ -125,7 +125,7 @@ export default function Contact() {
       
       {/* Bg elements */}
       <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-[300px] bg-accent/10 blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-[300px] bg-[radial-gradient(ellipse_at_bottom,rgba(39,127,83,0.12)_0%,transparent_70%)] pointer-events-none" />
     </section>
   );
 }

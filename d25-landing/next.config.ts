@@ -5,7 +5,6 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
-  // @ts-ignore
   allowedDevOrigins: ["deflation-elongated-uniquely.ngrok-free.dev", "localhost:3000"],
 };
 
